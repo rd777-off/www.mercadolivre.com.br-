@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificação de Segurança</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f3f5;color:#333}
+header{background:#ffe600;padding:22px;text-align:center;color:#183b70}
+main{max-width:430px;margin:35px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 15px #0001}
+h2{color:#183b70}
+input{width:100%;padding:14px;margin-top:8px;margin-bottom:16px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button{width:100%;padding:14px;border:0;border-radius:7px;background:#2455a4;color:white;font-weight:bold;cursor:pointer}
+#resultado{display:none}
+.dado{background:#f2f3f5;padding:12px;border-radius:7px;margin:12px 0;overflow-wrap:anywhere}
+footer{text-align:center;color:#aaa;font-size:10px;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🛒 Mercado Livre</h1>
+<p>Central de Segurança</p>
+</header>
+
+<main>
+
+<div class="card" id="formulario">
+
+<h2>🔐 Verificação de segurança</h2>
+
+<p>Olá! Vamos concluir uma etapa de verificação.</p>
+
+<p><strong>Utilize seus dados pessoais.</strong></p>
+
+<form id="dadosForm">
+
+<label>Nome</label>
+<input id="nome" type="text"
+placeholder="Nome Completo"
+maxlength="40" required>
+
+<label>CPF</label>
+<input id="cpf" type="text"
+placeholder="11 dígitos"
+maxlength="11" minlength="11"
+pattern="[0-9]{11}"
+inputmode="numeric" required>
+
+<label>Telefone</label>
+<input id="telefone" type="text"
+placeholder="11 dígitos"
+maxlength="11" minlength="11"
+pattern="[0-9]{11}"
+inputmode="numeric" required>
+
+<button type="submit">Continuar</button>
+
+</form>
+</div>
+
+<div class="card" id="resultado">
+
+<h2>✅ Requerição concluída</h2>
+
+<p>Dados recebidos nesta sessão:</p>
+
+<div class="dado">
+<strong>Nome:</strong>
+<p id="resNome"></p>
+</div>
+
+<div class="dado">
+<strong>CPF:</strong>
+<p id="resCpf"></p>
+</div>
+
+<div class="dado">
+<strong>Telefone:</strong>
+<p id="resTelefone"></p>
+</div>
+
+<p>Nenhuma informação foi enviada ou armazenada.</p>
+
+<button onclick="location.reload()">Voltar</button>
+
+</div>
+
+</main>
+
+<footer>
+Etraremos em contato brevemente
+</footer>
+
+<script>
+document.getElementById("dadosForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+document.getElementById("resNome").textContent=
+document.getElementById("nome").value;
+
+document.getElementById("resCpf").textContent=
+document.getElementById("cpf").value;
+
+document.getElementById("resTelefone").textContent=
+document.getElementById("telefone").value;
+
+document.getElementById("formulario").style.display="none";
+document.getElementById("resultado").style.display="block";
+
+window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+
+</body>
+</html>

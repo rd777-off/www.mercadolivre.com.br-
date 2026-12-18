@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Segurança</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f3f5;color:#333}
+header{background:#ffe600;padding:22px;text-align:center;color:#183b70}
+main{max-width:450px;margin:30px auto;padding:20px}
+.card{background:white;padding:22px;border-radius:12px;
+box-shadow:0 3px 15px #0001;margin-bottom:18px}
+h2{color:#183b70}
+button{width:100%;padding:14px;border:0;border-radius:7px;
+background:#2455a4;color:white;font-weight:bold;margin-top:12px;cursor:pointer}
+.green{background:#16834a}
+.gray{background:#666}
+.notice{background:#fff8cc;padding:13px;border-radius:8px;font-size:14px}
+#email,#historico{display:none}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛒 Mercado Livre</h1>
+<p>Central de Segurança</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🔐 Segurança da conta</h2>
+<p>Olá! Seja bem-vindo à central de segurança.</p>
+<p>Identificamos uma atividade que merece sua atenção.</p>
+
+<div class="notice">
+<strong>Alerta de segurança</strong><br>
+</div>
+
+<button onclick="simular()">Verificar atividade</button>
+</div>
+
+<div class="card" id="email">
+<h2>📧 Alerta de segurança</h2>
+<p><strong>Assunto:</strong> Tentativa de acesso à conta</p>
+<p>Olá! Uma tentativa de acesso foi identificada nesta demonstração.</p>
+<p>Confira a atividade abaixo.</p>
+<button onclick="atividade()">Ver atividade recente</button>
+</div>
+
+<div class="card" id="historico">
+<h2>📋 Atividade recente</h2>
+<p>Uma tentativa de acesso foi registrada.</p>
+<p>O acesso não foi confirmado.</p>
+
+<button class="green" onclick="confirmar(true)">
+Reconheço esta atividade
+</button>
+
+<button class="gray" onclick="confirmar(false)">
+Não reconheço esta atividade
+</button>
+
+<p id="resultado"></p>
+</div>
+
+</main>
+
+<footer>
+Central de segurança do Mercado Livre © 2026
+</footer>
+
+<script>
+function simular(){
+document.getElementById("email").style.display="block";
+document.getElementById("email").scrollIntoView({behavior:"smooth"});
+}
+
+function atividade(){
+document.getElementById("historico").style.display="block";
+document.getElementById("historico").scrollIntoView({behavior:"smooth"});
+}
+
+function confirmar(reconhecido){
+if(reconhecido){
+document.getElementById("resultado").textContent =
+"Atividade marcada como reconhecida.";
+}else{
+window.location.href="verificacao.html";
+}
+}
+</script>
+
+</body>
+</html>
